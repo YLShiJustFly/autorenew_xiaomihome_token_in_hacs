@@ -1,0 +1,36 @@
+README.md
+  c5824e0c1bce0710 3,5
+README_EN.md
+  c5824e0c1bce0710 1-104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8-ntes.9",
+  "base_commit_sha": "e7575233c99ea99bf11dfa072a7aa34e703ff019",
+  "prompts": {
+    "c5824e0c1bce0710": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0af276ff-6566-4270-8b64-f8bd4d7b4784",
+        "model": "deepseek-flash"
+      },
+      "human_author": "shiyaoliang",
+      "messages": [],
+      "total_additions": 106,
+      "total_deletions": 106,
+      "accepted_lines": 106,
+      "overriden_lines": 0,
+      "per_file_stats": {
+        "README.md": {
+          "additions": 2,
+          "deletions": 106,
+          "accepted_lines": 2
+        },
+        "README_EN.md": {
+          "additions": 104,
+          "accepted_lines": 104
+        }
+      }
+    }
+  }
+}

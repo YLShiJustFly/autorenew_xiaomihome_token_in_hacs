@@ -1,10 +1,11 @@
 {
   "name": "autorenew-xiaomihome-token-in-hacs",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Automatically renew the Xiaomi Home Home Assistant integration OAuth token using Playwright and SyncClipboard SMS codes",
   "main": "xiaomi_auto_login.cjs",
   "scripts": {
+    "prepare-config": "node prepare_config.cjs",
     "start": "node xiaomi_auto_login.cjs --config ./config.json",
     "dry-run": "node xiaomi_auto_login.cjs --config ./config.json --dry-run --verbose",
     "force-login": "node xiaomi_auto_login.cjs --config ./config.json --force-login --verbose"

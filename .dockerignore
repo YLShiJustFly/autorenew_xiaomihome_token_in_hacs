@@ -1,0 +1,11 @@
+.git
+.env
+data/
+syncclipboard-data/
+config/
+node_modules/
+*.log
+auth_backups/
+browser_profile/
+last_*.png
+.DS_Store

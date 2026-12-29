@@ -263,13 +263,16 @@ async function launchBrowser(cfg, headless = true) {
     '--disable-blink-features=AutomationControlled',
     `--host-resolver-rules=${hostMap}`,
   ];
-  return chromium.launchPersistentContext(cfg.profile_dir, {
+  const launchOptions = {
     headless,
     locale: 'zh-CN',
     viewport: { width: 1280, height: 900 },
     userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36',
     args,
-  });
+  };
+  const executablePath = (process.env.CHROMIUM_EXECUTABLE || '').trim();
+  if (executablePath) launchOptions.executablePath = executablePath;
+  return chromium.launchPersistentContext(cfg.profile_dir, launchOptions);
 }
 
 async function visibleCount(locator) {

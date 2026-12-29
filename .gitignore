@@ -1,7 +1,13 @@
-# Runtime configuration (contains credentials)
+# Environment configuration (contains credentials)
+.env
+
+# Local runtime config (contains credentials)
 config.json
 
 # Runtime state and secrets
+data/
+syncclipboard-data/
+config/
 state.json
 auto_login.log*
 last_*.png

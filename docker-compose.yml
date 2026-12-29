@@ -1,0 +1,50 @@
+services:
+  xiaomi-auto-login:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:-docker.m.daocloud.io/library/node:22-bookworm-slim}
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmmirror.com}
+    image: xiaomi-auto-login:latest
+    container_name: xiaomi-auto-login
+    restart: unless-stopped
+    user: "0:0"
+    depends_on:
+      - syncclipboard
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      - XIAOMI_ACCOUNT=${XIAOMI_ACCOUNT}
+      - XIAOMI_PASSWORD=${XIAOMI_PASSWORD}
+      - XIAOMI_UID=${XIAOMI_UID:-}
+      - XIAOMI_UUID=${XIAOMI_UUID:-}
+      - XIAOMI_VIRTUAL_DID=${XIAOMI_VIRTUAL_DID:-}
+      - CLOUD_SERVER=${CLOUD_SERVER:-}
+      - HA_URL=${HA_URL}
+      - CALLBACK_HOST=${CALLBACK_HOST:-}
+      - HA_CONTAINER=${HA_CONTAINER:-homeassistant}
+      - OAUTH_REDIRECT_URL=${OAUTH_REDIRECT_URL:-}
+      - SYNCCLIPBOARD_URL=${SYNCCLIPBOARD_URL:-http://syncclipboard:5033}
+      - SYNCCLIPBOARD_USERNAME=${SYNCCLIPBOARD_USERNAME}
+      - SYNCCLIPBOARD_PASSWORD=${SYNCCLIPBOARD_PASSWORD}
+      - CHECK_INTERVAL_SEC=${CHECK_INTERVAL_SEC:-60}
+      - SMS_TIMEOUT_SEC=${SMS_TIMEOUT_SEC:-100}
+      - RETRY_BACKOFF_SEC=${RETRY_BACKOFF_SEC:-300}
+    volumes:
+      - ./data:/app/data
+      - ${HA_CONFIG_DIR}:/config
+      - /var/run/docker.sock:/var/run/docker.sock
+    shm_size: 512mb
+
+  syncclipboard:
+    image: ${SYNCCLIPBOARD_IMAGE:-jericx/syncclipboard-server:latest}
+    container_name: syncclipboard
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      - SYNCCLIPBOARD_USERNAME=${SYNCCLIPBOARD_USERNAME}
+      - SYNCCLIPBOARD_PASSWORD=${SYNCCLIPBOARD_PASSWORD}
+    volumes:
+      - ./syncclipboard-data:/app/data
+    ports:
+      - "${SYNCCLIPBOARD_PORT:-5033}:5033"
